@@ -45,6 +45,7 @@ class FakeModel:
         return_hidden: bool = False,
         last_token_only: bool = True,
         save_verify_state: bool = False,
+        input_embeddings: Any = None,
     ) -> mx.array:
         B = len(token_ids_per_slot)
         S = len(token_ids_per_slot[0])

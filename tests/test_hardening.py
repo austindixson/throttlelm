@@ -60,6 +60,7 @@ class _ScriptedModel:
         return_hidden: bool = False,
         last_token_only: bool = True,
         save_verify_state: bool = False,
+        input_embeddings: Any = None,
     ) -> mx.array:
         if self.delay_s > 0:
             time.sleep(self.delay_s)
