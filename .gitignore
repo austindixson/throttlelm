@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv*/
+*.safetensors
+cache_ssd/
+cache_live/
+logs/
+results/live_run/
