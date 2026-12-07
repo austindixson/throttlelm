@@ -240,9 +240,9 @@ Using a tiny random-weight `Qwen4ExpConfig` (4 layers = 3 GDN + 1 QSA, `hidden=1
 
 ### Phase 3 — Full-Model Validation (Gated by `tools/live_gate.py`)
 1. Wait until `python3 tools/live_gate.py` prints `GATE_OK`.
-2. Capture `parity_live.json` on `:11234` before downtime window (read-only).
+2. Capture a greedy parity file from the running server before any downtime window (read-only).
 3. Enter short downtime window via `tools/window_down.sh` (with `trap tools/window_up.sh EXIT`).
 4. Start `throttlelm` on `:11300`:
    - Greedy 3-prompt parity (`tools/parity_check.py`) vs `mlx-serve`
    - `tools/engine_bench.py`-style multi-bot runs: 2-bot & 4-bot (shared-prefix & unique-prefix, cold & warm), decode solo vs 2-bot/4-bot, and S7 short foreground turn during cold 18k prefill, plus flag ablations (e.g. SSD hit after RAM flush) and peak memory (`vmmap` + `mx.get_peak_memory`).
-5. Restore live `:11234` via `tools/window_up.sh` + confirm PONG.
+5. Restart the server and confirm a PONG reply.

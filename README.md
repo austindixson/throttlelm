@@ -108,7 +108,7 @@ Memory during the run: MLX reported 85.3 GB active and a 92.9 GB peak since the 
 
 Speculation counters since server start, which include real chat traffic and not just this benchmark: MTP accepted 60.5% of drafted tokens and PLD accepted 62.9%. On 2026-12-04, greedy output with speculation on matched output with it off on 3 of 3 test prompts. `tools/parity_check.py` repeats that check against a running server.
 
-Raw per-request rows are in `results/2026-12-07-m3max-128gb/results.jsonl`. Rebuild the figure with `python tools/plot_results.py` (needs matplotlib). The runners are `tools/bench_live.py` and `tools/bench_decode_31k.py`; set `FE_ENGINE_PID` if more than one `flash_engine.server` process is running.
+Raw per-request rows are in `results/2026-12-07-m3max-128gb/results.jsonl`. Rebuild the figure with `python tools/plot_results.py` (needs matplotlib). The runners are `tools/bench_live.py` and `tools/bench_decode_31k.py`; set `FE_ENGINE_PID` if more than one `flash_engine.server` process is running. They expect the engine on port 11234 and, for the "via proxy" rows, a proxy on port 11235.
 
 ## Limits
 

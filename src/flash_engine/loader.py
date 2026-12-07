@@ -268,7 +268,7 @@ def check_memory_budget(
             f"Refusing to load model: available memory {report['available_gb']:.2f} GiB "
             f"< required footprint {report['required_gb']:.2f} GiB "
             f"(weights={report['weights_gb']:.2f} GiB + cache={ram_cache_gb:.1f} GiB "
-            f"+ workspace={workspace_gb:.1f} GiB). Stop live :11234 via window_down.sh first "
+            f"+ workspace={workspace_gb:.1f} GiB). Stop any other running server first "
             f"or set FE_SKIP_MEM_PREFLIGHT=1 to override."
         )
     return report
@@ -449,7 +449,7 @@ def load_flash_v31_slice(
     + optional `mtp`) capped strictly under `max_resident_gb` (default 8.0 GB decimal)
     when `memory_pressure` free >= `min_free_pct` (default 35%).
 
-    Used for safe real-weight testing alongside live :11234 without ever loading the full 82.5 GB model.
+    Used for safe real-weight testing alongside a running server without ever loading the full 82.5 GB model.
     """
     t0 = time.perf_counter()
     free_pct = get_memory_pressure_free_pct()
